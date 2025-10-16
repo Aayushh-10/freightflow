@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LogiConnect - Smart Freight Matching Platform connecting shippers with available trucks">
+    <title>LogiConnect - Smart Freight Matching Platform</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50" id="main-nav">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-truck-moving text-blue-600 text-3xl"></i>
+                    <span class="text-2xl font-bold text-gray-800">LogiConnect</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium transition">Home</a>
+                    <a href="#features" class="text-gray-700 hover:text-blue-600 font-medium transition">Features</a>
+                    <a href="#how-it-works" class="text-gray-700 hover:text-blue-600 font-medium transition">How It Works</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition">Contact</a>
+                    <a href="pages/login.html" class="text-blue-600 hover:text-blue-700 font-medium transition">Login</a>
+                    <a href="pages/register.html" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">Register</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="index.html" class="block py-2 text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                <a href="#features" class="block py-2 text-gray-700 hover:text-blue-600 font-medium">Features</a>
+                <a href="#how-it-works" class="block py-2 text-gray-700 hover:text-blue-600 font-medium">How It Works</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+                <a href="pages/login.html" class="block py-2 text-blue-600 hover:text-blue-700 font-medium">Login</a>
+                <a href="pages/register.html" class="block py-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 mt-2 text-center">Register</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="container mx-auto px-4 py-16">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-5xl font-bold mb-6">
+                    <i class="fas fa-truck-moving mr-3"></i>
+                    Smart Freight Matching Platform
+                </h1>
+                <p class="text-xl mb-8 text-blue-100">
+                    Connect shippers with available trucks using intelligent route optimization and real-time matching
+                </p>
+                
+                <!-- Search Box -->
+                <div class="bg-white rounded-lg p-6 mb-8 shadow-xl">
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="text-left">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Origin</label>
+                            <input 
+                                type="text" 
+                                id="search-origin"
+                                placeholder="From city..."
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg text-gray-800 focus:ring-2 focus:ring-blue-500"
+                            >
+                        </div>
+                        <div class="text-left">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Destination</label>
+                            <input 
+                                type="text" 
+                                id="search-destination"
+                                placeholder="To city..."
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg text-gray-800 focus:ring-2 focus:ring-blue-500"
+                            >
+                        </div>
+                        <div class="text-left flex items-end">
+                            <button 
+                                onclick="searchLoads()"
+                                class="w-full bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+                            >
+                                <i class="fas fa-search mr-2"></i>Search Loads
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-3 text-left">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        <span id="available-loads-count">0</span> loads currently available
+                    </p>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="pages/register.html?role=shipper" class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition text-lg">
+                        <i class="fas fa-box mr-2"></i>Get Started as Shipper
+                    </a>
+                    <a href="pages/register.html?role=driver" class="bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition text-lg border-2 border-white">
+                        <i class="fas fa-truck mr-2"></i>Get Started as Driver
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Why Choose LogiConnect?</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="text-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition">
+                    <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-route text-blue-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-gray-800">Smart Matching</h3>
+                    <p class="text-gray-600">
+                        Our intelligent algorithm matches loads with the most suitable trucks based on capacity, route, and availability
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="text-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition">
+                    <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-green-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-gray-800">Real-Time Tracking</h3>
+                    <p class="text-gray-600">
+                        Track your shipments and truck utilization in real-time with comprehensive dashboard analytics
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="text-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition">
+                    <div class="bg-yellow-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-dollar-sign text-yellow-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-gray-800">Maximize Earnings</h3>
+                    <p class="text-gray-600">
+                        Drivers earn more through optimized route planning and reduced empty miles
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">How It Works</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- For Shippers -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold mb-6 text-blue-600">
+                        <i class="fas fa-box mr-2"></i>For Shippers
+                    </h3>
+                    <ol class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">1</span>
+                            <span class="text-gray-700">Post your freight details (origin, destination, weight, dates)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">2</span>
+                            <span class="text-gray-700">Get matched with available trucks instantly</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">3</span>
+                            <span class="text-gray-700">Review driver ratings and select the best option</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">4</span>
+                            <span class="text-gray-700">Confirm booking and track your shipment</span>
+                        </li>
+                    </ol>
+                </div>
+                
+                <!-- For Drivers -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold mb-6 text-green-600">
+                        <i class="fas fa-truck mr-2"></i>For Drivers
+                    </h3>
+                    <ol class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">1</span>
+                            <span class="text-gray-700">Register your trucks with capacity and preferred routes</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">2</span>
+                            <span class="text-gray-700">Browse available loads matching your truck specifications</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">3</span>
+                            <span class="text-gray-700">Accept booking requests from shippers</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">4</span>
+                            <span class="text-gray-700">Complete deliveries and earn money with reduced empty miles</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="py-16 bg-blue-600 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-5xl font-bold mb-2">1,500+</div>
+                    <div class="text-blue-100">Active Drivers</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold mb-2">2,300+</div>
+                    <div class="text-blue-100">Registered Shippers</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold mb-2">15,000+</div>
+                    <div class="text-blue-100">Successful Deliveries</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold mb-2">98%</div>
+                    <div class="text-blue-100">Customer Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-6 text-gray-800">Get Started Today</h2>
+                <p class="text-xl text-gray-600 mb-8">
+                    Join thousands of shippers and drivers optimizing their freight operations
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="pages/register.html" class="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition text-lg">
+                        Create Free Account
+                    </a>
+                    <a href="mailto:support@logiconnect.com" class="bg-gray-200 text-gray-800 px-8 py-4 rounded-lg font-semibold hover:bg-gray-300 transition text-lg">
+                        Contact Sales
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-truck-moving text-blue-400 text-2xl"></i>
+                        <span class="text-xl font-bold">LogiConnect</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Connecting shippers and drivers for smarter, more efficient freight management.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-white transition">Features</a></li>
+                        <li><a href="#how-it-works" class="text-gray-400 hover:text-white transition">How It Works</a></li>
+                        <li><a href="pages/login.html" class="text-gray-400 hover:text-white transition">Login</a></li>
+                    </ul>
+                </div>
+                
+                <!-- For Users -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">For Users</h4>
+                    <ul class="space-y-2">
+                        <li><a href="pages/register.html?role=shipper" class="text-gray-400 hover:text-white transition">Shipper Signup</a></li>
+                        <li><a href="pages/register.html?role=driver" class="text-gray-400 hover:text-white transition">Driver Signup</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Us</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-envelope mr-2"></i>support@logiconnect.com</li>
+                        <li><i class="fas fa-phone mr-2"></i>1-800-LOGI-CONN</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>123 Freight St, Logistics City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="border-gray-700 my-8">
+            
+            <div class="text-center text-gray-400">
+                <p>&copy; 2025 LogiConnect. All rights reserved. | 
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a> | 
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Update available loads count on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof window.dataManager !== 'undefined') {
+                const loads = window.dataManager.getAllLoads();
+                const activeLoads = loads.filter(l => l.status === 'active' || l.status === 'pending');
+                document.getElementById('available-loads-count').textContent = activeLoads.length;
+            }
+        });
+        
+        // Search loads function
+        function searchLoads() {
+            const origin = document.getElementById('search-origin').value.trim();
+            const destination = document.getElementById('search-destination').value.trim();
+            
+            if (!origin && !destination) {
+                alert('Please enter at least one search criteria');
+                return;
+            }
+            
+            // Check if user is logged in
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                if (confirm('Please login to search loads. Would you like to login now?')) {
+                    window.location.href = 'pages/login.html';
+                }
+                return;
+            }
+            
+            const user = JSON.parse(currentUser);
+            
+            // Build search query
+            let searchParams = '';
+            if (origin) searchParams += `origin=${encodeURIComponent(origin)}`;
+            if (destination) searchParams += `${searchParams ? '&' : ''}destination=${encodeURIComponent(destination)}`;
+            
+            // Redirect based on role
+            if (user.role === 'driver') {
+                window.location.href = `pages/driver-dashboard.html?view=loads&${searchParams}`;
+            } else if (user.role === 'shipper') {
+                window.location.href = `pages/shipper-dashboard.html?view=loads&${searchParams}`;
+            } else {
+                window.location.href = `pages/admin-dashboard.html?view=loads&${searchParams}`;
+            }
+        }
+        
+        // Allow Enter key to trigger search
+        document.addEventListener('DOMContentLoaded', function() {
+            ['search-origin', 'search-destination'].forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter') {
+                            searchLoads();
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

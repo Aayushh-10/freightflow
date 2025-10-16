@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Dashboard - LogiConnect</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-truck-moving text-green-600 text-2xl"></i>
+                    <span class="text-2xl font-bold text-gray-800">LogiConnect</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="driver.html" class="text-green-600 font-medium">Dashboard</a>
+                    <a href="#" class="text-gray-700 hover:text-green-600 transition">My Trucks</a>
+                    <a href="#" class="text-gray-700 hover:text-green-600 transition">Available Loads</a>
+                    <a href="#" class="text-gray-700 hover:text-green-600 transition">Bookings</a>
+                    <a href="#" class="text-gray-700 hover:text-green-600 transition">Profile</a>
+                    <div class="relative">
+                        <button class="text-gray-700 hover:text-green-600">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">5</span>
+                        </button>
+                    </div>
+                    <button id="logout-btn" class="text-gray-700 hover:text-red-600">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="pt-20 pb-12 min-h-screen">
+        <div class="container mx-auto px-4">
+            <!-- Welcome Section -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Welcome, <span id="user-name">Mike Smith</span></h1>
+                <p class="text-gray-600">Driver Dashboard</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="grid md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Active Trucks</p>
+                            <p class="text-3xl font-bold text-gray-800">3</p>
+                        </div>
+                        <div class="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center">
+                            <i class="fas fa-truck text-green-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Completed Trips</p>
+                            <p class="text-3xl font-bold text-gray-800">24</p>
+                        </div>
+                        <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center">
+                            <i class="fas fa-route text-blue-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Total Earned</p>
+                            <p class="text-3xl font-bold text-gray-800">$82K</p>
+                        </div>
+                        <div class="bg-yellow-100 w-12 h-12 rounded-full flex items-center justify-center">
+                            <i class="fas fa-dollar-sign text-yellow-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Driver Rating</p>
+                            <p class="text-3xl font-bold text-gray-800">4.9</p>
+                        </div>
+                        <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center">
+                            <i class="fas fa-star text-purple-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Truck Utilization -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Truck Utilization</h2>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700 font-medium">Overall Utilization</span>
+                            <span class="text-gray-700 font-bold">78%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-green-600 h-3 rounded-full" style="width: 78%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Quick Actions</h2>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <button class="bg-green-600 text-white p-4 rounded-lg hover:bg-green-700 transition text-left">
+                        <i class="fas fa-plus-circle text-2xl mb-2"></i>
+                        <div class="font-semibold">Add New Truck</div>
+                        <div class="text-sm text-green-100">Register a new truck</div>
+                    </button>
+                    
+                    <button class="bg-blue-600 text-white p-4 rounded-lg hover:bg-blue-700 transition text-left">
+                        <i class="fas fa-search text-2xl mb-2"></i>
+                        <div class="font-semibold">Browse Loads</div>
+                        <div class="text-sm text-blue-100">Find available freight</div>
+                    </button>
+                    
+                    <button class="bg-purple-600 text-white p-4 rounded-lg hover:bg-purple-700 transition text-left">
+                        <i class="fas fa-chart-bar text-2xl mb-2"></i>
+                        <div class="font-semibold">View Earnings</div>
+                        <div class="text-sm text-purple-100">Financial reports</div>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Available Loads -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Available Loads (5 Matches)</h2>
+                <div class="space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between p-4 bg-gray-50 rounded-lg border-l-4 border-green-500">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">95% Match</span>
+                                <span class="text-gray-500 text-sm">Load #L-1234</span>
+                            </div>
+                            <p class="font-semibold text-gray-800 text-lg mb-1">
+                                <i class="fas fa-map-marker-alt text-blue-600 mr-1"></i> NYC → Boston
+                            </p>
+                            <p class="text-sm text-gray-600">
+                                Weight: 5000kg | Pickup: Oct 20, 2025 | Price: $1,200
+                            </p>
+                            <div class="mt-2">
+                                <span class="text-yellow-500">★★★★★</span>
+                                <span class="text-sm text-gray-600 ml-1">Shipper Rating: 4.8</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 md:mt-0 md:ml-4">
+                            <button class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition font-semibold">
+                                Accept Load
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row md:items-center justify-between p-4 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">88% Match</span>
+                                <span class="text-gray-500 text-sm">Load #L-1245</span>
+                            </div>
+                            <p class="font-semibold text-gray-800 text-lg mb-1">
+                                <i class="fas fa-map-marker-alt text-blue-600 mr-1"></i> Philadelphia → Washington DC
+                            </p>
+                            <p class="text-sm text-gray-600">
+                                Weight: 4500kg | Pickup: Oct 22, 2025 | Price: $950
+                            </p>
+                            <div class="mt-2">
+                                <span class="text-yellow-500">★★★★☆</span>
+                                <span class="text-sm text-gray-600 ml-1">Shipper Rating: 4.5</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 md:mt-0 md:ml-4">
+                            <button class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition font-semibold">
+                                Accept Load
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button class="text-blue-600 hover:text-blue-800 font-medium">
+                            View All Available Loads <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2025 LogiConnect. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>
